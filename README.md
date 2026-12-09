@@ -16,11 +16,11 @@ Pré-requisitos: AWS CLI configurada, Terraform 1.5+ e uma chave gratuita do foo
        aws ssm put-parameter --region us-east-1 --type SecureString \
          --name /palmeiras/football-data-token --value "SUA_CHAVE"
 
-2. Suba a infraestrutura:
+2. Suba a infraestrutura (crie antes `infra/terraform.tfvars` com `alert_email` e `admin_user`):
 
        cd infra
        terraform init
-       terraform apply -var="alert_email=voce@exemplo.com"
+       terraform apply
 
 3. Execute a primeira ingestão e confira:
 
@@ -32,3 +32,5 @@ Pré-requisitos: AWS CLI configurada, Terraform 1.5+ e uma chave gratuita do foo
 - **Bronze imutável:** cada execução grava um arquivo novo, o que permite reprocessar.
 - **Só biblioteca padrão e boto3:** a Lambda não precisa de layer.
 - **Sem Redshift, MWAA ou Kinesis:** o volume não justifica o custo.
+- **Custo limitado em camadas:** limite de 100 MB por consulta no Athena, alarmes de uso
+  e orçamento de US$ 5 que acionam um kill switch (Lambda) e bloqueiam novas execuções via IAM.

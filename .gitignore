@@ -5,3 +5,5 @@ infra/.terraform/
 infra/build/
 *.tfstate*
 *.tfvars
+conversa-palmeiras-lakehouse.md
+ROTEIRO.md

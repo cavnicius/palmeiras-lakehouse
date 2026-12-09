@@ -127,6 +127,17 @@ resource "aws_budgets_budget" "monthly" {
     notification_type          = "ACTUAL"
     subscriber_email_addresses = [var.alert_email]
   }
+
+  # Em 100%, o SNS aciona o kill switch (killswitch.tf).
+  notification {
+    comparison_operator       = "GREATER_THAN"
+    threshold                 = 100
+    threshold_type            = "PERCENTAGE"
+    notification_type         = "ACTUAL"
+    subscriber_sns_topic_arns = [aws_sns_topic.killswitch.arn]
+  }
+
+  depends_on = [aws_sns_topic_policy.killswitch]
 }
 
 output "bucket" { value = aws_s3_bucket.lake.bucket }
